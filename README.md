@@ -1,146 +1,386 @@
-# NyaySaathi 2.0
+# ⚖️ NyaySaathi 2.0
+### An AI-powered legal companion — from your first conversation to a lawyer-ready case.
 
-**An India-first AI-assisted consumer case-preparation platform.** NyaySaathi helps a person turn an unfamiliar dispute into organised facts, evidence questions, editable documents and a consent-based handoff to a demonstration lawyer account.
+## ▶️ [WATCH THE DEMO VIDEO](https://youtu.be/5yU9Otp08-U)
 
+### [🌐 Live Demo](https://nyay-saathi-wine.vercel.app/) · [📊 Pitch Deck / PPT](https://drive.google.com/file/d/1Nf-NY2Aee4ufAikEvt-I5TT_yC6j59Fb/view?usp=drivesdk) · [💻 Source Code](https://github.com/itsZaid05/NYAYSAATHI-2.0)
 
+[![Watch the NyaySaathi demonstration](https://img.youtube.com/vi/5yU9Otp08-U/hqdefault.jpg)](https://youtu.be/5yU9Otp08-U)
 
-## Why we are building it
+> **People should not have to understand the legal system before they can ask for help.**
+>
+> NyaySaathi brings supportive AI intake, legal-intelligence workflows, evidence preparation, document drafting, and consent-based lawyer handoff into one connected experience.
 
-The project grew from experiences of people struggling to know where to begin: a threatening scam call, a family member relying on someone else to understand a legal process, or an online buyer unsure what to preserve after receiving an empty box. Fear, unfamiliar language and disorganised information can make asking for help harder.
+---
 
-The broader vision includes accessible legal support across situations and jurisdictions. The implemented prototype starts with a narrower, testable scope: **Indian consumer disputes** involving goods, refunds, warranties, subscriptions, disputed advertising and purchased services. Bullying, domestic violence, criminal accusations and foreign-law questions are outside this initial scope; a compassionate intake does not make the system qualified to analyse every legal problem.
+## Why we built NyaySaathi
 
-## What works today
+The inspiration came from real situations around us.
 
-| Capability | Current behaviour and boundary |
+A classmate stayed silent after being bullied. A family member faced threats from someone impersonating a police officer. A neighbour ordered a phone online and received an empty box, without knowing which evidence to collect. People experiencing harassment or abuse hesitated to report it because they feared the process or did not understand their options.
+
+Within families, even a basic legal question often means searching for someone who knows what to do. When people travel, study, or work abroad, an unfamiliar legal system can make that uncertainty even greater.
+
+These experiences revealed a recurring problem:
+
+**People often do not know where to begin.**
+
+NyaySaathi was created to help them explain their situation, organise what matters, and approach the next step with greater clarity.
+
+## What is NyaySaathi?
+
+**NyaySaathi is an AI-powered legal assistance platform designed to turn an unstructured account of a legal problem into an organised, understandable, and actionable preparation workflow.**
+
+Its broader product design combines:
+
+- Empathetic, multilingual AI intake.
+- Issue identification and jurisdiction-aware legal retrieval.
+- Risk-level assessment and preparation readiness.
+- Evidence analysis and document organisation.
+- Story-mode explanations and case comparison.
+- Automatic case summaries and lawyer-ready handouts.
+- Intake-based document generation, including a broader proposed FIR and bail-drafting workflow.
+- Consent-controlled lawyer connection and case handoff.
+
+**The current implementation focuses on Indian consumer disputes.** FIR and bail drafting, broader legal-risk assessment, verified lawyer matching, and international legal coverage belong to the wider project scope and require further implementation and validation.
+
+## The user journey
+
+```text
+Describe the problem in everyday language
+                    ↓
+AI intake and personalised follow-up questions
+                    ↓
+Identify issues, facts, dates, and missing information
+                    ↓
+Retrieve approved legal sources
+                    ↓
+Review explanations, evidence gaps, and readiness
+                    ↓
+Prepare documents and an automatic case handout
+                    ↓
+Download a structured PDF case packet
+                    ↓
+Share with a lawyer account through explicit consent
+```
+
+## Product features
+
+### 💬 1. Empathetic AI intake
+
+NyaySaathi starts with a conversation.
+
+Users can explain what happened in everyday English or Hindi. The intake workflow helps identify relevant parties, events, concerns, and missing details without requiring legal terminology.
+
+Gemini-assisted understanding supports multiple issues within one narrative and generates follow-up questions based on the information provided.
+
+### 🧠 2. Legal issue identification
+
+The platform structures the conversation into:
+
+- User-reported facts.
+- Relevant parties and their roles.
+- Dates and events.
+- Potentially related issues.
+- Supporting evidence.
+- Unresolved questions.
+
+Missing information remains unknown rather than being filled with invented facts.
+
+### ⚠️ 3. Risk-level assessment and readiness
+
+The broader project includes **qualitative risk-level assessment**: helping users recognise urgency, evidentiary weaknesses, contradictions, and procedural concerns that may need professional attention.
+
+The current implementation provides **preparation readiness**:
+
+| Indicator | Meaning |
 |---|---|
-| Consented guest workspace | Persistent private sessions, case ownership, separate AI/sharing consent, correction, withdrawal and deletion. Guest sessions are not a claim of complete anonymity. |
-| Gemini intake | English/Hindi responses, personalised follow-up questions, structured parties/amounts and a review of multiple consumer issue families when provider access and consent are available. |
-| Facts and timeline | Narrative segment IDs preserve exact factual provenance; missing facts remain questions. Allegations and document excerpts are not treated as proven facts. |
-| Evidence assistance | Contextual suggestions, local PDF/TXT extraction, bounded PNG/JPEG OCR when Tesseract is installed, and limited discrepancy/relevance checks. Extraction does not authenticate a document. |
-| Story mode | Sixteen original bilingual fictional scenario cards. These are learning aids, not judgments, predictions or an exemption from professional obligations. |
-| Readiness | Qualitative completeness findings. Readiness is not case strength or a probability of winning; missing legal-source coverage remains visible. |
-| Documents and case packet | Six editable preparation templates, individual exports and a downloadable PDF packet. Drafts are not officially filed complaints or bail applications. |
-| Demo lawyer handoff | Explicit sharing of a packet snapshot, a separate demonstration recipient, receipt acknowledgment and revocation. No verified advocate, matching marketplace or live consultation is claimed. |
-| Legal retrieval infrastructure | Existing FTS5/embedding retrieval, source/quote checks and a separately prompted AI support check. **Authentic-law integration remains blocked by the empty approved corpus.** |
+| **Strong** | The available preparation material is comparatively complete. |
+| **Partial** | Useful information exists, with important gaps remaining. |
+| **Needs information** | Further facts or supporting material are needed. |
 
-The 306 legacy records remain quarantined under `synthetic_demo/`; they are never used as authentic precedent or outcome statistics. UK case-law retrieval and unapproved ingestion remain disabled. The application does not contain thousands of verified judgments, an outcome predictor, a trained bias detector, blockchain, federated learning or court integration.
+Readiness measures preparation completeness. It is not a prediction of success, a legal-merits score, or a substitute for professional risk assessment.
 
-## How the solution works
+### 📚 4. Hybrid RAG and legal intelligence
 
-```mermaid
-flowchart TD
-    A[Consented fictional Indian consumer narrative] --> B[FastAPI scope and privacy gates]
-    B --> C[Gemini structured multi-issue intake]
-    C --> D[Validate exact narrative references]
-    D --> E[Persist facts, timeline, gaps and evidence]
-    E --> F{Approved relevant legal sources?}
-    F -->|No: current release| G["Withhold law and citations; continue factual preparation"]
-    F -->|Yes: source review required| H[Hybrid lexical and semantic retrieval]
-    H --> I[Grounded explanation with claim/source mappings]
-    I --> J[Deterministic citation checks and separate AI support check]
-    J --> K["Qualified interpretation; professional review still needed"]
-    E --> L[Contextual evidence checklist and fictional story]
-    G --> L
-    K --> L
-    L --> M[Editable preparation documents and PDF]
-    M --> N[Optional consent-based demo handoff]
+NyaySaathi’s retrieval architecture combines lexical search and optional semantic embeddings to find relevant passages from an approved knowledge base.
+
+The legal-intelligence workflow is designed to connect explanations to:
+
+- Identifiable legal sources.
+- Relevant provisions and quotations.
+- Jurisdiction and version information.
+- Supporting facts from the user’s account.
+
+**Source integration status:** the retrieval pipeline and offline importer exist, but the Indian legal corpus still requires approved provenance, version, and reuse review. Authentic-source-grounded analysis remains gated until reviewed material is admitted.
+
+### 🔍 5. Case comparison
+
+The project design supports comparison between a user’s circumstances and relevant legal material.
+
+The current demonstration uses **clearly labelled fictional scenarios**. Authentic precedent comparison requires independently validated, appropriately reusable judgments with genuine citations and source URLs.
+
+Fictional scenarios are never presented as real court decisions.
+
+### 📖 6. Story-mode guidance
+
+Story mode explains complex concepts through realistic fictional narratives.
+
+Instead of presenting only technical terminology, it helps users understand the questions, evidence, and possible preparation steps that arise in a comparable situation.
+
+These stories explain concepts; they do not predict the user’s outcome or create an exemption from legal and professional obligations.
+
+### 📎 7. Evidence guidance and document analysis
+
+NyaySaathi helps users identify and organise material such as:
+
+- Invoices and payment records.
+- Order confirmations.
+- Screenshots and advertisements.
+- Warranty documents.
+- Support conversations.
+- Complaint correspondence.
+- Service or inspection records.
+
+The implementation supports PDF and text extraction, with image OCR when Tesseract is installed. It also provides missing-information prompts and limited consistency checks.
+
+Document extraction does not authenticate the uploaded material.
+
+### 🗓️ 8. Automatic timelines and case summaries
+
+Long conversations are converted into a structured account of:
+
+- What happened.
+- When events occurred.
+- Who was involved.
+- What the user has already tried.
+- What evidence is available.
+- Which questions remain unanswered.
+
+Users can review and correct the information before using it in documents or sharing it.
+
+### 📋 9. Automatic lawyer-ready handout
+
+NyaySaathi automatically assembles available case information into a structured handout and case packet.
+
+The preparation material can include:
+
+- Case summary.
+- Chronological timeline.
+- User-reported facts.
+- Evidence inventory.
+- Missing-information checklist.
+- Draft representations.
+- Available references and disclosed source gaps.
+
+This gives a lawyer a clearer starting point and reduces the need for the user to reconstruct the entire narrative during handoff.
+
+### 📝 10. AI intake–based document generation
+
+The document workflow uses structured intake information to prepare editable drafts.
+
+**Implemented consumer-preparation documents include:**
+
+- Seller representations.
+- Refund requests.
+- Grievance summaries.
+- Event chronologies.
+- Evidence inventories.
+- Lawyer briefs.
+
+**The broader project scope includes automatic preparation of complaint/FIR drafts, bail-application drafts, and other legal documents based on AI intake.** Those criminal-law drafting workflows are not implemented in the current consumer-focused build.
+
+Draft generation is separate from official filing. FIR-related material requires appropriate police procedures, and bail applications require jurisdiction-specific legal review and court procedures.
+
+### 📄 11. PDF case-preparation packet
+
+Users can download an organised PDF containing their available preparation material.
+
+The packet brings the narrative, timeline, evidence information, and documents together in a format suitable for review and consent-based sharing.
+
+### 🤝 12. Lawyer connection and handoff
+
+The current demonstration includes:
+
+- A separate demo lawyer role.
+- Explicit user consent before sharing.
+- A lawyer inbox.
+- Receipt acknowledgement.
+- Revocation of shared access.
+
+Automatic preparation of a handout does not mean automatic disclosure of private information.
+
+The wider product vision includes verified professional onboarding and matching by relevant factors such as case type, location, language, and affordability. Demo accounts are not represented as verified practising advocates.
+
+### 🌐 13. Jurisdiction-aware assistance
+
+The initial implementation focuses on India and consumer disputes.
+
+The architecture maintains provider interfaces for future jurisdiction-specific retrieval. Expansion to the UK, US, Europe, and other regions requires separate source permissions, legal review, and evaluation.
+
+### 🔐 14. Privacy-conscious case handling
+
+The current demonstration includes consent controls, persistent case ownership, role checks, protected downloads, sharing records, bounded uploads, retention controls, and deletion.
+
+Use fictional identities and synthetic documents for demonstrations. Real confidential-user processing remains disabled pending appropriate privacy, security, and provider-terms review.
+
+## Architecture
+
+```text
+EXISTING NYAYSAATHI INTERFACE
+              │
+              ▼
+     FASTAPI ORCHESTRATOR
+              │
+              ▼
+ CONSENT + JURISDICTION CONTROLS
+              │
+              ▼
+ GEMINI-ASSISTED STRUCTURED INTAKE
+              │
+              ▼
+ FACTS + TIMELINE + CASE STATE
+              │
+              ▼
+     APPROVED-SOURCE RETRIEVAL
+       │                  │
+       ▼                  ▼
+ LEXICAL SEARCH     SEMANTIC SEARCH
+       │                  │
+       └────────┬─────────┘
+                ▼
+       SOURCE AND CLAIM CHECKS
+                │
+                ▼
+     STRUCTURED CASE PREPARATION
+                │
+      ┌─────────┼──────────┐
+      ▼         ▼          ▼
+  CASE UI    DOCUMENTS   PDF PACKET
+                           │
+                           ▼
+                 CONSENT-BASED HANDOFF
 ```
 
-The application retrieves material at request time; it has **not been fine-tuned on legal judgments**. Semantic embeddings are a search representation, not proof of legal understanding. Exact quotations can establish traceability, not substantive applicability. The same Gemini service providing a separate support check is not an independent legal expert.
+## Technology stack
 
-The implementation preserves the existing purple/cream UI and navigation: vanilla HTML/CSS/JavaScript → one FastAPI backend → Pydantic models → SQLite/FTS5, with optional Gemini embeddings and local Tesseract OCR. It does not require a React rebuild, Postgres migration, microservices or autonomous agents. [Detailed explanation and example](docs/SOLUTION_EXPLAINED.md).
-
-## Run locally
-
-Use the project folder containing `main.py` and `requirements.lock`. The backend does not automatically load `.env`.
-
-- **Windows/PyCharm:** [step-by-step PowerShell and native PDF setup](docs/WINDOWS_PYCHARM.md).
-- **macOS/Safari:** run `Run_NyaySaathi_Mac.command`; [setup, credential limits and native-test status](docs/MAC_SAFARI.md).
-- **Linux:** Python 3.11+; tested with Python 3.12. PDF export requires Pango/Harfbuzz and Unicode fonts. Debian/Ubuntu packages include `libpango-1.0-0`, `libpangoft2-1.0-0`, `libharfbuzz0b`, `fonts-dejavu-core`, `fonts-noto-core`. OCR additionally needs native Tesseract and optionally its Hindi language pack.
-
-From the project root on Linux:
-
-```bash
-python -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r requirements.lock
-mkdir -p runtime/cache
-export XDG_CACHE_HOME="$PWD/runtime/cache"
-.venv/bin/python -m scripts.seed_demo
-.venv/bin/python -m scripts.run_demo --port 8011
-```
-
-Wait for `Uvicorn running on http://127.0.0.1:8011`, then visit that address **on the machine running the server**. A cloud machine's loopback address is not reachable directly from your laptop. Cloud browser/preview controls were unavailable in the recorded handoff; no public URL is promised. Keep the server terminal open. `python main.py` also starts the integrated app on port 8011, but the demo runner additionally reads the private seeded demonstration-recipient password.
-
-Do not serve the whole repository with a static HTTP server. The application deliberately serves only its frontend assets and access-controlled routes; `.env`, runtime files and the database are not public assets.
-
-## Backend configuration
-
-See [.env.example](.env.example) for names, not secret values. Export settings in the server process or configure the IDE/service environment. Credentials configured in the cloud do not automatically transfer to a local computer.
-
-| Variable | Purpose |
+| Layer | Technology |
 |---|---|
-| `GEMINI_API_KEY` | Backend-only provider credential; never put it in frontend files or chat. |
-| `GEMINI_MODEL` / `GEMINI_EMBEDDING_MODEL` | Choose models after actual account checks. Startup probes report selection and failures; a listed model alone is not proof of generation access. |
-| `GEMINI_TERMS_REVIEWED` | Operator acknowledgement of provider terms/pricing/quota; does not replace per-case AI consent or establish real-confidential-data readiness. |
-| `GEMINI_VERIFY_ON_START` | Defaults to true; uses synthetic connectivity probes and reports outcomes in `/api/health`. |
-| `DEMO_LAWYER_PASSWORD` | Private demonstration-account password. The demo runner can instead read the seeded private file. |
-| `NYAYSAATHI_RUNTIME` | Private database, evidence and local operational files; ignored by Git. |
-| `COOKIE_SECURE` | Enable behind properly configured HTTPS; the local demonstration uses loopback HTTP. |
-| `SESSION_TTL_HOURS` / `RETENTION_DAYS` | Bounded session/case retention; see deployment notes for cleanup and backups. |
+| Frontend | Existing HTML, CSS, and JavaScript interface |
+| Backend | FastAPI and Python |
+| AI understanding | Gemini API |
+| Structured validation | Pydantic |
+| Case persistence | SQLite |
+| Lexical retrieval | SQLite FTS5 |
+| Semantic retrieval | Optional Gemini embeddings |
+| OCR | Tesseract, when installed |
+| PDF generation | HTML templates and WeasyPrint |
+| Handoff | Role-controlled demo lawyer workflow |
 
-Previously exercised generation: `gemini-3.1-flash-lite`; embeddings: configured `gemini-embedding-2` and previously tested `gemini-embedding-001`. The saved `gemini-2.5-flash` rejected generation for the tested account, so startup visibly selected a successfully probed fallback without rewriting saved variables. Availability, terms and quotas must be checked for each deployment. [Recorded live results](docs/GEMINI_LIVE_VALIDATION.md).
+Retrieval supplies context to the model; it does not mean that Gemini was trained or fine-tuned on the retrieved documents.
 
-## Data, API and privacy controls
+## Legal sources and responsible data use
 
-Additive database migrations in [backend/schema.sql](backend/schema.sql) store sessions, redacted narratives, case state, evidence BLOBs, audit records, handoff snapshots, download grants, FTS entries and optional cached vectors. Cases survive page reloads; guest access depends on the session cookie and cannot be recovered after it is lost or expires.
+Official starting points include:
 
-Core routes include `POST /api/cases/intake`, case messages/assessment/context/consent, evidence upload, editable drafts, protected PDF export, share/revoke, deletion, source lookup and a separate demonstration-recipient inbox. `/docs` lists the full API. Mutations require same-origin checks and matching CSRF tokens; case and recipient routes enforce ownership/role access. [Security and operational boundaries](docs/DEPLOYMENT.md).
+- [India Code](https://www.indiacode.gov.in/)
+- [National Consumer Helpline](https://consumerhelpline.gov.in/)
+- [e-Jagriti](https://e-jagriti.gov.in/)
+- [NALSA](https://nalsa.gov.in/)
+- [The National Archives — Find Case Law](https://caselaw.nationalarchives.gov.uk/)
 
-The implementation has consent records, access controls, private file permissions, bounded uploads, local OCR and retention/deletion controls. **It does not provide end-to-end encryption, encrypted SQLite by default, blockchain audit logs, professional-confidentiality guarantees or certified regulatory compliance.** TLS, disk/backup encryption, provider contracts and stronger real-user authentication require deployment work. Sensitive-input screening is imperfect. Use fictional identities, narratives and documents; real-user processing remains gated.
+Source admission requires authentic provenance, exact text, version and applicability information, reviewer details, and documented permissions for the intended uses.
 
-## Adding authentic legal material later
+The offline import workflow allows reviewed documents to be added without rebuilding the RAG pipeline.
 
-The uploaded project presentation is a vision/reference document, **not an approved legal source**. Neither project PDFs nor invalid HTML disguised as a PDF may populate the legal corpus.
+The legacy 306-record dataset is quarantined under `synthetic_demo/` and is not treated as verified precedent.
 
-The [offline workflow](docs/OFFLINE_INGESTION.md) stages a candidate privately, leaves all reviews pending, validates without indexing, and admits only explicitly approved passages after recorded provenance, effective-version and reuse review. Required permission scope covers retention, local search, external embeddings, LLM context and quoted exports. Atomic batch admission feeds the existing provider without rebuilding RAG; it does not grant rights or certify legal accuracy. No permission or authenticity is inferred from a government-looking link. [Source/rights evidence and blockers](docs/LEGAL_SOURCE_MANIFEST.md).
+## UK case-law licence and relevant experience
 
-## Evaluation and current limitations
+### The National Archives licence
 
-Latest recorded full automated suite: **140 passed in the Linux environment**. That is not a native Windows/macOS test claim or a substantive legal-accuracy result.
+**The project author has obtained a licence from The National Archives for UK case-law use.**
 
-| Evaluation | Strict triage checks | Exact expected label sets |
-|---|---:|---:|
-| Fresh 30-case first exposure | 26/30 | 17/30 |
-| Final replay of the same cohort | 28/30 | 22/30 |
+This supports the project’s work towards licensed, jurisdiction-aware legal retrieval. The UK provider remains disabled while the applicable licence conditions and integration requirements are documented and reviewed.
 
-The replay is not a second unseen score. Unsupported extra labels and provider timeouts remain visible. A strict pass checks expected coverage and predeclared negative controls, not correctness of every added label. No win probability or legal-correctness percentage follows from these figures. [Raw results and method](docs/LEGAL_INTELLIGENCE_CONTINUATION.md).
+The UK licence does not establish permission to use Indian legal materials or imply government endorsement of NyaySaathi.
 
-```bash
-.venv/bin/python -m pytest -q
-NYAY_TEST_URL=http://127.0.0.1:8011 node tests/browser.cjs
-NYAY_TEST_URL=http://127.0.0.1:8011 node tests/generalized-browser.cjs
-# Strict authentic-source gate: currently blocked with zero approved passages.
-NYAY_TEST_URL=http://127.0.0.1:8011 node tests/generalized-browser.cjs --require-grounded
-```
+### Legal AI benchmarking experience
 
-Browser checks use the project's Playwright/Chromium setup and freshly created fictional cases. Native OCR needs Tesseract. Positive source-admission/hybrid tests use explicitly synthetic fixtures in temporary roots; these are not real-law validation. [Actual test reports](docs/TEST_REPORT.md).
+**The project author is also working with a San Francisco–based startup in the legal AI benchmarking domain.**
 
-## Next milestones
+This provides relevant experience with legal AI evaluation and the importance of testing accuracy, grounding, and reliability. It is author background rather than a claim of institutional endorsement of this application.
 
-1. Obtain authentic consumer-law/rules/guidance artifacts; review provenance, commencement/amendments and reuse rights; validate grounded outputs with qualified independent legal review.
-2. Improve multi-label precision and test new disputes without benchmark-specific answers; preserve abstention, evidence provenance and honest provider-failure handling.
-3. Complete privacy/security/provider assessments before real-user operation, including robust accounts, encryption/backup controls and abuse protection.
-4. Explore actual advocate onboarding, accessible voice intake and additional jurisdictions only with verified capabilities, permissions and jurisdiction-specific evaluation.
+## Explore the demonstration
 
-Court filing, outcome forecasting, trained social-bias analysis, federated learning, emotion inference, a legal digital twin and global coverage remain proposed work or research ideas. They are not completed integrations or guarantees of future performance.
+### [▶️ Watch the video](https://youtu.be/5yU9Otp08-U)
 
-## Presentation and references
+### [🌐 Open the deployed demo](https://nyay-saathi-wine.vercel.app/)
 
-- [Detailed solution, architecture and tradeoffs](docs/SOLUTION_EXPLAINED.md).
-- [Presentation script for 23 November 2026, India time](docs/PRESENTATION_SCRIPT.md).
-- [Slide-by-slide corrections, claim review and source notes](docs/PRESENTATION_NOTES.md).
-- [Rehearsal/demo procedure](docs/DEMO_SCRIPT.md), [feature matrix](docs/FEATURE_MATRIX.md), [repository audit](docs/REPO_AUDIT.md), [implementation log](docs/IMPLEMENTATION_LOG.md).
-- [User-supplied YouTube link](https://youtu.be/5yU9Otp08-U). The request was blocked in this environment; its title, transcript, content and demo claims have not been verified here.
+Use a fictional consumer dispute, for example:
 
-The supplied ten-page `NyaaySaathi.pdf` names Kushagra Goel, Zaid Yusuf, Rohin Vashishth and Sujal Gupta as presenters. No individual implementation roles are inferred. The deck's market figures and court-backlog statistic lack dated citations in the supplied material and are not repeated as verified facts.
+> “I bought a laptop online. It keeps freezing, the advertised warranty differs from what support now says, and the seller closed my refund request. I have the invoice, listing screenshots, and support emails. What should I organise before escalating this?”
+
+Explore:
+
+1. AI intake and follow-up questions.
+2. Extracted facts and timeline.
+3. Multiple concerns within the same dispute.
+4. Missing information and evidence guidance.
+5. Fictional story mode.
+6. Preparation readiness.
+7. Editable consumer documents.
+8. The PDF case-preparation packet.
+9. Explicitly consented demo lawyer handoff.
+
+Live AI depends on backend credentials, model availability, and provider access. Official-source limitations must remain visible when approved material is unavailable.
+
+## Setup and documentation
+
+The development implementation is available on:
+
+[`feature/generalized-consumer-analysis`](https://github.com/itsZaid05/NYAYSAATHI-2.0/tree/feature/generalized-consumer-analysis)
+
+| Guide | Link |
+|---|---|
+| Windows / PyCharm | [Setup instructions](https://github.com/itsZaid05/NYAYSAATHI-2.0/blob/feature/generalized-consumer-analysis/docs/WINDOWS_PYCHARM.md) |
+| macOS / Safari | [Setup instructions](https://github.com/itsZaid05/NYAYSAATHI-2.0/blob/feature/generalized-consumer-analysis/docs/MAC_SAFARI.md) |
+| Architecture | [Solution explained](https://github.com/itsZaid05/NYAYSAATHI-2.0/blob/feature/generalized-consumer-analysis/docs/SOLUTION_EXPLAINED.md) |
+| Demonstration | [Demo script](https://github.com/itsZaid05/NYAYSAATHI-2.0/blob/feature/generalized-consumer-analysis/docs/DEMO_SCRIPT.md) |
+| Feature status | [Feature matrix](https://github.com/itsZaid05/NYAYSAATHI-2.0/blob/feature/generalized-consumer-analysis/docs/FEATURE_MATRIX.md) |
+| Testing | [Recorded test report](https://github.com/itsZaid05/NYAYSAATHI-2.0/blob/feature/generalized-consumer-analysis/docs/TEST_REPORT.md) |
+| Legal data | [Sources and rights](https://github.com/itsZaid05/NYAYSAATHI-2.0/blob/feature/generalized-consumer-analysis/docs/SOURCES_AND_RIGHTS.md) |
+| Source ingestion | [Offline ingestion workflow](https://github.com/itsZaid05/NYAYSAATHI-2.0/blob/feature/generalized-consumer-analysis/docs/OFFLINE_INGESTION.md) |
+
+## What’s next?
+
+The wider roadmap includes:
+
+- Reviewed Indian legal-source integration and independent legal evaluation.
+- Broader risk and urgency assessment.
+- Intake-based FIR and bail-document drafting with professional review.
+- Verified advocate onboarding and matching.
+- Additional languages and voice-based intake.
+- Licensed UK and other jurisdiction-specific providers.
+- Partnerships with legal institutions and NGOs.
+- Authorised filing assistance and court-system integrations.
+- Mobile applications.
+- Bias analysis and validated predictive methods.
+- Privacy-preserving and federated learning research.
+- Stronger encryption and exploration of tamper-evident audit designs.
+- Emotion-aware multimodal intake.
+- Personalised legal digital twins.
+- Multilingual legal translation.
+- Ethical legal-AI evaluation and predictive compliance coaching.
+
+These are development and research directions. Outcome prediction, blockchain audit logs, federated learning, autonomous legal reasoning, and global coverage are not claimed as working capabilities of the current build.
+
+## Our vision
+
+**No one — anywhere — should feel alone or confused when facing a legal problem.**
+
+NyaySaathi aims to stand beside people from their first uncertain conversation: helping them explain their story, preserve useful evidence, prepare their documents, and reach appropriate human support.
+
+---
+
+### [▶️ Watch Demo](https://youtu.be/5yU9Otp08-U) · [🌐 Live Demo](https://nyay-saathi-wine.vercel.app/) · [📊 Pitch Deck](https://drive.google.com/file/d/1Nf-NY2Aee4ufAikEvt-I5TT_yC6j59Fb/view?usp=drivesdk) · [💻 Source Code](https://github.com/itsZaid05/NYAYSAATHI-2.0)
